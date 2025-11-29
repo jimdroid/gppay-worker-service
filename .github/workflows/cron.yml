@@ -1,0 +1,17 @@
+name: Long Running Cron and Commit Trigger
+on:
+  # 1. Runs on every push/commit to any branch
+  push:
+  # 2. Runs every 30 minutes (or whatever schedule you set)
+  schedule:
+    - cron: '*/5 * * * *'
+  # 3. Allows manual triggering
+  workflow_dispatch: 
+  
+jobs:
+ping-url:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call URL
+        # curl -m 300 sets a 5-minute timeout (300 seconds)
+        run: curl -m 300 https://lab.rxhealthbeta.com/jimmy/web-jobs/rxquickpay-cron-api.php
